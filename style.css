@@ -574,3 +574,27 @@ body.focus-pull main,body.focus-pull .nav,body.focus-pull .route-rail{animation:
 .media-purr-photos .media-badge{top:auto;bottom:16px;left:16px}
 @media(prefers-reduced-motion:reduce){.purr-shot{transition:none}.project:hover .purr-shot{transform:none}}
 @media(max-width:760px){.purr-shot-main{object-position:10% top}}
+
+/* v10 (2026-12-17): SHAHEN must read perfectly sharp.
+   Removed every blur-look source on the name itself: no filter, no 3D
+   zoom/rotateX on the intro inner or letters, no large text-shadow glow,
+   and the gradient is clipped per-letter so transformed gradient text
+   cannot rasterize soft. The ONLY blur left is the light whole-screen
+   blur for ~1s while dismissing into the hero. */
+.intro-inner{animation:introInnerSharp .8s ease both;filter:none!important;transform:none}
+@keyframes introInnerSharp{from{opacity:0}to{opacity:1}}
+.intro-name{text-shadow:none;filter:none!important}
+.intro-name span{opacity:0;transform:translateY(18px);animation:introLetterSharp .5s cubic-bezier(.2,.8,.25,1) forwards;filter:none!important;text-shadow:none}
+@keyframes introLetterSharp{to{opacity:1;transform:none}}
+.intro-name span:nth-child(1){animation-delay:.10s}.intro-name span:nth-child(2){animation-delay:.18s}.intro-name span:nth-child(3){animation-delay:.26s}.intro-name span:nth-child(4){animation-delay:.34s}.intro-name span:nth-child(5){animation-delay:.42s}.intro-name span:nth-child(6){animation-delay:.50s}.intro-name span:nth-child(7){animation-delay:.58s}
+.intro-name-2{background:none}
+.intro-name-2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro-name-2 span:nth-child(1){animation-delay:.72s}.intro-name-2 span:nth-child(2){animation-delay:.80s}.intro-name-2 span:nth-child(3){animation-delay:.88s}.intro-name-2 span:nth-child(4){animation-delay:.96s}.intro-name-2 span:nth-child(5){animation-delay:1.04s}.intro-name-2 span:nth-child(6){animation-delay:1.12s}.intro-name-2 span:nth-child(7){animation-delay:1.20s}
+.intro-kicker,.intro-tag,.intro-roles,.intro-enter{filter:none!important}
+.intro-tag{animation-delay:1.45s}
+.intro-roles{animation-delay:1.6s}
+.intro-enter{animation-delay:1.75s}
+/* database project screenshot media */
+.media-database img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .55s ease}
+.project:hover .media-database img{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.media-database img{transition:none}.project:hover .media-database img{transform:none}}

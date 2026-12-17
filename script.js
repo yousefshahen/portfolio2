@@ -28,7 +28,7 @@
       introDone = true;
     } else {
       document.body.style.overflow = "hidden";
-      setTimeout(dismissIntro, 3200);
+      setTimeout(dismissIntro, 3400);
       var enterBtn = document.getElementById("introEnter");
       if (enterBtn) enterBtn.addEventListener("click", function (e) { e.stopPropagation(); dismissIntro(); });
       intro.addEventListener("click", dismissIntro);
