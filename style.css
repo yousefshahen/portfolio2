@@ -343,6 +343,7 @@ h1{font-size:clamp(3.2rem,8.5vw,6.2rem);font-weight:700;margin-bottom:16px}
 .project-link{position:relative;padding-bottom:4px}
 .project-link::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .project-link:hover::after{transform:scaleX(1)}
+.project-link:has(+ .project-link){margin-right:18px}
 
 @media(max-width:760px){
   .hero-cta .btn-ghost{flex:0 1 auto}
@@ -598,3 +599,7 @@ body.focus-pull main,body.focus-pull .nav,body.focus-pull .route-rail{animation:
 .media-database img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .55s ease}
 .project:hover .media-database img{transform:scale(1.03)}
 @media(prefers-reduced-motion:reduce){.media-database img{transition:none}.project:hover .media-database img{transform:none}}
+
+/* Purr & Co GitHub button: distinctive glowing frame, asymmetric corners */
+.project-github-btn{margin-top:16px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){.project-github-btn{animation:none}}
