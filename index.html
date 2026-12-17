@@ -1,86 +1,340 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Youssef Mohamed Helmy - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youssef Shahen — Front-End Developer &amp; Computer Engineering Student</title>
+<meta name="description" content="Youssef Shahen, second-year Computer Engineering student at May University in Cairo. Front-End Developer working with Java, C++ and OOP, interested in AI Engineering and Robotics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Moving Interactive Background with Grid -->
-    <div class="background-container">
-        <div class="grid-overlay"></div>
-        <div class="glow-orb orb-1"></div>
-        <div class="glow-orb orb-2"></div>
-        <!-- Floating Particles -->
-        <div class="particles">
-            <div class="particle p1"></div>
-            <div class="particle p2"></div>
-            <div class="particle p3"></div>
-            <div class="particle p4"></div>
-            <div class="particle p5"></div>
-        </div>
+
+<div id="intro" role="dialog" aria-label="Portfolio intro">
+  <div class="intro-glow" aria-hidden="true"></div>
+  <div class="intro-inner">
+    <p class="intro-kicker">Computer Engineering · May University in Cairo</p>
+    <div class="intro-name" aria-hidden="true"><span>Y</span><span>O</span><span>U</span><span>S</span><span>S</span><span>E</span><span>F</span></div>
+    <div class="intro-name intro-name-2" aria-hidden="true"><span>S</span><span>H</span><span>A</span><span>H</span><span>E</span><span>N</span><span class="pre-dot">.</span></div>
+    <p class="intro-tag">Not just a portfolio. A small journey.</p>
+    <p class="intro-roles">Front-End Developer <i>✦</i> Java &amp; C++ <i>✦</i> Robotics <i>✦</i> AI Engineering</p>
+    <button class="btn btn-primary btn-lg intro-enter" id="introEnter" type="button">Enter portfolio ↓</button>
+    <div class="pre-bar" aria-hidden="true"><i></i></div>
+    <p class="pre-sub">entering automatically</p>
+  </div>
+</div>
+
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<div class="bg" aria-hidden="true">
+  <div class="glow glow-purple"></div><div class="glow glow-blue"></div>
+  <div class="grid-overlay"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+</div>
+
+
+<nav class="route-rail" aria-label="Journey map">
+  <span class="rail-line" aria-hidden="true"><i id="railFill"></i></span>
+  <a href="#map" data-rail="map"><span class="rail-dot"></span><span class="rail-label">Map</span></a>
+  <a href="#about" data-rail="about"><span class="rail-dot"></span><span class="rail-label">About</span></a>
+  <a href="#skills" data-rail="skills"><span class="rail-dot"></span><span class="rail-label">Skills</span></a>
+  <a href="#projects" data-rail="projects"><span class="rail-dot"></span><span class="rail-label">Projects</span></a>
+  <a href="#certificates" data-rail="certificates"><span class="rail-dot"></span><span class="rail-label">Certificates</span></a>
+  <a href="#contact" data-rail="contact"><span class="rail-dot"></span><span class="rail-label">Contact</span></a>
+</nav>
+
+<header class="nav" id="top">
+  <a class="logo" href="#top" aria-label="Youssef Shahen, back to top">YS<span>.</span></a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="#map">Map</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="btn btn-chip btn-sm nav-ext" href="https://github.com/yousefshahen" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-primary btn-round btn-sm nav-ext" href="https://www.linkedin.com/in/youssef-shahen1" target="_blank" rel="noopener">LinkedIn</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow reveal"><span class="pulse"></span> Open to software development internships</p>
+      <h1 class="reveal">Youssef<br><span class="grad">Shahen</span></h1>
+      <p class="role-line reveal">I am a <span class="role" id="roleText">Front-End Developer</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="hero-sub reveal">Second-year Computer Engineering student at May University in Cairo. I build front-end projects with HTML, CSS and JavaScript, software with Java and C++, and robots with Arduino. My next step is AI engineering.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-primary btn-frame" href="#projects">See my projects</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="stats reveal" role="list" aria-label="Highlights">
+        <div class="stat" role="listitem"><strong><span data-count="3.83" data-decimals="2">3.83</span></strong><small>GPA, first year</small></div>
+        <div class="stat" role="listitem"><strong><span data-count="5">5</span>th</strong><small>in my cohort</small></div>
+        <div class="stat" role="listitem"><strong><span data-count="8">8</span></strong><small>projects built</small></div>
+        <div class="stat" role="listitem"><strong><span data-count="2029">2029</span></strong><small>expected graduation</small></div>
+      </div>
     </div>
+    <div class="hero-photo reveal">
+      <div class="cutout-wrap">
+        <div class="cutout-glow" aria-hidden="true"></div>
+        <img class="cutout-img" src="images/youssef-shahen-cutout.webp" alt="Youssef Shahen wearing a blazer" width="760" height="1393">
+      </div>
+    </div>
+    <a class="scroll-hint" href="#map" aria-label="Scroll to the journey map"><span></span>scroll</a>
+  </section>
 
-    <main class="container">
-        <header class="section hero fade-in">
-            <h1 class="shimmer-text">Hi, I'm Youssef 👋</h1>
-            <h2>Computer Engineering Student</h2>
-            <p class="location">📍 Local 5, 3rd Settlement, New Cairo, Cairo, Egypt</p>
-        </header>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Java</span><i>✦</i><span>C++</span><i>✦</i><span>OOP</span><i>✦</i><span>SQL</span><i>✦</i><span>Git</span><i>✦</i><span>GitHub</span><i>✦</i><span>Figma</span><i>✦</i><span>Arduino</span><i>✦</i><span>Photoshop</span><i>✦</i><span>Video Editing</span><i>✦</i>
+    </div>
+  </div>
 
-        <section class="section about fade-in">
-            <h3 class="section-title">About Me</h3>
-            <p class="about-text">Passionate Computer Engineering student interested in software development, problem solving, and building real-world systems.</p>
-        </section>
 
-        <section class="section skills fade-in">
-            <h3 class="section-title">Skills</h3>
-            <div class="skills-grid">
-                <span class="skill-tag">C++</span>
-                <span class="skill-tag">Java</span>
-                <span class="skill-tag">OOP</span>
-                <span class="skill-tag">HTML / CSS</span>
-                <span class="skill-tag">JavaScript (Basic)</span>
-                <span class="skill-tag">Video Editing</span>
-                <span class="skill-tag">Photoshop</span>
-            </div>
-        </section>
+  <section class="section map-hub" id="map" aria-label="Journey map">
+    <p class="kicker reveal">The map</p>
+    <h2 class="reveal">Pick a <span class="grad">path.</span></h2>
+    <p class="map-sub reveal">This site is a small journey, not a list. Choose a road and walk it, or just keep scrolling and the route will take you through every stop.</p>
+    <div class="map-board reveal">
+      <svg class="map-path" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+        <path class="map-path-base" d="M60,360 C220,360 200,120 360,120 C520,120 480,320 640,300 C790,282 800,90 945,80"/>
+        <path class="map-path-flow" d="M60,360 C220,360 200,120 360,120 C520,120 480,320 640,300 C790,282 800,90 945,80"/>
+      </svg>
+      <a class="path-card pc-1" href="#about"><span class="path-num">01</span><strong>About</strong><small>Who I am and where I study</small><span class="path-go">Walk this road →</span></a>
+      <a class="path-card pc-2" href="#skills"><span class="path-num">02</span><strong>Skills</strong><small>Front-end, Java, C++, Arduino, design</small><span class="path-go">Walk this road →</span></a>
+      <a class="path-card pc-3" href="#projects"><span class="path-num">03</span><strong>Projects</strong><small>Eight builds, software to robots</small><span class="path-go">Walk this road →</span></a>
+      <a class="path-card pc-4" href="#certificates"><span class="path-num">04</span><strong>Certificates</strong><small>Mahara-Tech and Build with AI</small><span class="path-go">Walk this road →</span></a>
+      <a class="path-card pc-5" href="#contact"><span class="path-num">05</span><strong>Contact</strong><small>Internships and real projects</small><span class="path-go">Walk this road →</span></a>
+    </div>
+  </section>
 
-        <section class="section projects fade-in">
-            <h3 class="section-title">Projects</h3>
-            <div class="projects-grid">
-                <div class="project-card tilt-card">
-                    <div class="card-content">
-                        <h4>Bank Management System (C++)</h4>
-                        <p>OOP-based banking system with features like account creation, deposit, withdrawal, money transfer, and file handling for data persistence.</p>
-                    </div>
-                </div>
-                <div class="project-card tilt-card">
-                    <div class="card-content">
-                        <h4>Library Management System (Java)</h4>
-                        <p>Console-based system with add, search, remove books and file storage support.</p>
-                    </div>
-                </div>
-                <div class="project-card tilt-card">
-                    <div class="card-content">
-                        <h4>Live Portfolio Website</h4>
-                        <p>A responsive personal portfolio website built using HTML, CSS, and JavaScript to showcase skills and projects with modern UI, animations, and interactive design.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <section class="section node node-left" id="about">
+    <p class="kicker reveal">01 — About</p>
+    <h2 class="reveal">Engineering student,<br><span class="grad">builder by habit.</span></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I am Youssef Mohamed Helmy, a second-year Computer Engineering student at May University in Cairo (MUC). I finished my first year with an Excellent grade, a GPA of 3.83 out of 4.00, ranked 5th in my cohort. I expect to graduate in July 2029.</p>
+        <p>Most of my work sits where code meets design. I build front-end pages, Java and C++ programs built around object-oriented programming, Figma prototypes with working flows, and Arduino robots that pick things up and find their way out of a maze. Video editing and Adobe Photoshop round it out, and they help me present technical work properly.</p>
+        <p>I am open to internship opportunities in software development, ready to contribute to real projects and keep building toward AI engineering.</p>
+      </div>
+      <div class="about-cards">
+        <article class="mini-card reveal"><h3>Studying</h3><p>Computer Engineering at MUC, second year. Coursework so far covers Java and OOP, web design and databases, interaction design, and logic design.</p></article>
+        <article class="mini-card reveal"><h3>Building</h3><p>Eight projects across software, web and design, and hardware. The robots are real, wired by hand, and they run on code I wrote and uploaded to Arduino boards.</p></article>
+        <article class="mini-card reveal"><h3>Heading toward</h3><p>AI engineering and robotics. That is the direction my projects and certificates are pointing, one build at a time.</p></article>
+      </div>
+    </div>
+    <a class="next-stop reveal" href="#skills"><span>Next stop</span> Skills road →</a>
+  </section>
 
-        <footer class="section contact fade-in">
-            <h3 class="section-title">Contact</h3>
-            <div class="contact-links">
-                <a href="mailto:yosef01158552360@gmail.com" class="btn">Email Me</a>
-                <a href="https://www.linkedin.com/in/youssef-shahen1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
-            </div>
-        </footer>
-    </main>
+  <section class="section node node-right" id="skills">
+    <p class="kicker reveal">02 — Skills</p>
+    <h2 class="reveal">What I work <span class="grad">with</span></h2>
+    <div class="skill-grid">
+      <article class="skill-card reveal">
+        <div class="skill-icon" aria-hidden="true">&lt;/&gt;</div>
+        <h3>Front-End</h3>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <p>Responsive pages with animation and interactive detail, published on GitHub Pages.</p>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon" aria-hidden="true">{ }</div>
+        <h3>Programming</h3>
+        <ul class="tags"><li>Java</li><li>C++</li><li>OOP</li><li>Problem Solving</li></ul>
+        <p>Desktop systems built in NetBeans, structured around classes, inheritance and encapsulation.</p>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon" aria-hidden="true">▦</div>
+        <h3>Data &amp; Tools</h3>
+        <ul class="tags"><li>SQL</li><li>Git</li><li>GitHub</li></ul>
+        <p>Database design and queries, with version control for every project I publish.</p>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon" aria-hidden="true">◐</div>
+        <h3>Design &amp; Media</h3>
+        <ul class="tags"><li>Figma</li><li>Adobe Photoshop</li><li>Video Editing</li></ul>
+        <p>Interactive prototypes where every button works, plus photo and video work for presentation.</p>
+      </article>
+      <article class="skill-card reveal">
+        <div class="skill-icon" aria-hidden="true">⚙</div>
+        <h3>Hardware</h3>
+        <ul class="tags"><li>Arduino</li></ul>
+        <p>Robot cars with servo arms and ultrasonic sensors, and logic circuits built from gates and LEDs.</p>
+      </article>
+      <article class="skill-card skill-card-cta reveal">
+        <h3>See them in action</h3>
+        <p>Every skill above shows up in at least one project below.</p>
+        <a class="btn btn-primary btn-round btn-sm" href="#projects">Browse projects</a>
+      </article>
+    </div>
+    <a class="next-stop reveal" href="#projects"><span>Next stop</span> Projects road →</a>
+  </section>
 
-    <script src="js/script.js"></script>
+  <section class="section node node-wide" id="projects">
+    <p class="kicker reveal">03 — Projects</p>
+    <h2 class="reveal">Things I have <span class="grad">built</span></h2>
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="software" aria-pressed="false">Software</button>
+      <button class="filter-btn" data-filter="web" aria-pressed="false">Web &amp; Design</button>
+      <button class="filter-btn" data-filter="hardware" aria-pressed="false">Hardware</button>
+    </div>
+    <p class="filter-status" id="filterStatus" aria-live="polite">Showing all 8 projects</p>
+
+    <div class="project-grid" id="projectGrid">
+      <article class="project reveal" data-cat="software">
+        <div class="project-media media-code" aria-hidden="true"><span class="media-glyph">Java</span><code>class Library {<br>&nbsp;&nbsp;List&lt;Book&gt; books;<br>}</code></div>
+        <div class="project-body">
+          <p class="project-cat">Software</p>
+          <h3>Library Management System</h3>
+          <p>A Java desktop application built in NetBeans. It manages book data and day-to-day library operations, with file persistence so records survive a restart.</p>
+          <ul class="tags"><li>Java</li><li>OOP</li><li>NetBeans</li></ul>
+        </div>
+      </article>
+
+      <article class="project reveal" data-cat="software">
+        <div class="project-media media-code alt" aria-hidden="true"><span class="media-glyph">C++</span><code>class Account {<br>&nbsp;&nbsp;double balance;<br>};</code></div>
+        <div class="project-body">
+          <p class="project-cat">Software</p>
+          <h3>Banking System</h3>
+          <p>A C++ banking system from my early OOP work, modelling accounts and transactions with classes instead of loose variables.</p>
+          <ul class="tags"><li>C++</li><li>OOP</li></ul>
+        </div>
+      </article>
+
+      <article class="project reveal" data-cat="software">
+        <div class="project-media media-code" aria-hidden="true"><span class="media-glyph">SQL</span><code>SELECT * FROM<br>&nbsp;&nbsp;members<br>WHERE active = 1;</code></div>
+        <div class="project-body">
+          <p class="project-cat">Software</p>
+          <h3>Database Project</h3>
+          <p>A database design and SQL project, published on GitHub with the schema and queries.</p>
+          <ul class="tags"><li>SQL</li><li>GitHub</li></ul>
+          <a class="project-link" href="https://github.com/yousefshahen/Databais-project" target="_blank" rel="noopener">View repository →</a>
+        </div>
+      </article>
+
+      <article class="project reveal" data-cat="web">
+        <div class="project-media media-purr-photos">
+          <img class="purr-shot purr-shot-main" src="images/purr-home.webp" alt="Purr and Co home screen with two cats and a start the quiz button" loading="lazy" width="960" height="600">
+          <img class="purr-shot" src="images/purr-quiz.webp" alt="Purr and Co match quiz question screen with three answer cards" loading="lazy" width="960" height="600">
+          <img class="purr-shot" src="images/purr-result.webp" alt="Purr and Co quiz result screen showing a 92 percent cat match" loading="lazy" width="960" height="600">
+          <span class="media-badge">Figma prototype</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat">Web &amp; Design</p>
+          <h3>Purr &amp; Co</h3>
+          <p>An interactive Figma prototype for matching people with cats. A three-question quiz leads to candidate cats, detail pages, an adoption form and a confirmation screen. Every button is wired and testable.</p>
+          <ul class="tags"><li>Figma</li><li>UX/UI</li><li>Prototype</li></ul>
+          <a class="project-link" href="https://www.figma.com/design/QscsMBljldv7DrIVTuqUoc" target="_blank" rel="noopener">Open the prototype →</a>
+        </div>
+      </article>
+
+      <article class="project reveal" data-cat="web">
+        <div class="project-media media-code alt" aria-hidden="true"><span class="media-glyph">Web</span><code>&lt;section class=<br>&nbsp;&nbsp;"hero"&gt;…&lt;/section&gt;</code></div>
+        <div class="project-body">
+          <p class="project-cat">Web &amp; Design</p>
+          <h3>Live Portfolio Website</h3>
+          <p>This site. A front-end project in its own right, built with HTML, CSS and JavaScript, with animation, a custom cursor and a working project filter.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <a class="project-link" href="https://yousefshahen.github.io/portfolio2/" target="_blank" rel="noopener">Visit the live site →</a>
+        </div>
+      </article>
+
+      <article class="project reveal" data-cat="hardware">
+        <div class="project-media">
+          <video src="videos/robot-gripper.mp4" poster="images/robot-gripper-poster.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Robot car with a gripper arm picking up and placing an object"></video>
+          <span class="media-badge">Arduino</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat">Hardware</p>
+          <h3>Robot Car with Gripper Arm</h3>
+          <p>A robot car with a servo arm at the front that picks up an object, carries it, and puts it down. The code was written on a laptop and uploaded to the Arduino board.</p>
+          <ul class="tags"><li>Arduino</li><li>Servos</li><li>Motor Driver</li></ul>
+        </div>
+      </article>
+
+      <article class="project reveal" data-cat="hardware">
+        <div class="project-media">
+          <video src="videos/robot-maze.mp4" poster="images/robot-maze-poster.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Robot car navigating out of a maze using ultrasonic sensors"></video>
+          <span class="media-badge">Arduino</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat">Hardware</p>
+          <h3>Ultrasonic Maze Robot Car</h3>
+          <p>A robot car that reads the walls around it with ultrasonic sensors and drives itself out of a maze. Also Arduino-based, programmed and uploaded from a laptop.</p>
+          <ul class="tags"><li>Arduino</li><li>Ultrasonic Sensors</li></ul>
+        </div>
+      </article>
+
+      <article class="project reveal" data-cat="hardware">
+        <div class="project-media media-logic" aria-hidden="true">
+          <span class="media-glyph">Logic</span>
+          <div class="logic-row"><span class="bit">1</span><span class="bit">0</span><span class="bit">1</span><span class="bit">1</span><i>→ AND →</i><span class="led led-green"></span><span class="led led-red"></span></div>
+        </div>
+        <div class="project-body">
+          <p class="project-cat">Hardware</p>
+          <h3>4-Bit Binary Password Checker</h3>
+          <p>A logic design circuit. Switches set a 4-bit password, NOT gates handle the 0 bits, and an AND gate decides: green LED for the correct password, red for a wrong one. Resistors protect the LEDs and the IC.</p>
+          <ul class="tags"><li>Logic Design</li><li>NOT / AND Gates</li><li>LEDs</li></ul>
+        </div>
+      </article>
+    </div>
+    <a class="next-stop reveal" href="#certificates"><span>Next stop</span> Certificates road →</a>
+  </section>
+
+  <section class="section node node-left" id="certificates">
+    <p class="kicker reveal">04 — Certificates</p>
+    <h2 class="reveal">Proof of <span class="grad">work</span></h2>
+    <div class="cert-grid">
+      <article class="cert reveal">
+        <div class="cert-seal" aria-hidden="true">✓</div>
+        <div>
+          <h3>Learn HTML &amp; CSS</h3>
+          <p class="cert-org">Mahara-Tech · December 2026</p>
+          <p>Completed the full HTML and CSS course and passed its assessments.</p>
+        </div>
+      </article>
+      <article class="cert reveal">
+        <div class="cert-seal" aria-hidden="true">✓</div>
+        <div>
+          <h3>Build with AI: Masr Edition</h3>
+          <p class="cert-org">Google for Developers and ITI · Certificate of Attendance</p>
+          <p>Attended the virtual Build with AI sessions run with the Information Technology Institute.</p>
+        </div>
+      </article>
+    </div>
+    <a class="next-stop reveal" href="#contact"><span>Final stop</span> Contact road →</a>
+  </section>
+
+  <section class="section contact node" id="contact">
+    <p class="kicker reveal">05 — Contact</p>
+    <h2 class="contact-title reveal">Let’s build<br><span class="grad">something real.</span></h2>
+    <p class="contact-sub reveal">I am open to software development internships and ready to contribute to real projects. The fastest way to reach me is LinkedIn. My code lives on GitHub.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-primary btn-frame btn-lg" href="https://www.linkedin.com/in/youssef-shahen1" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn btn-frame-ghost btn-lg" href="https://github.com/yousefshahen" target="_blank" rel="noopener">See my GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a class="logo" href="#top">YS<span>.</span></a>
+  <p>Youssef Shahen · Computer Engineering, May University in Cairo</p>
+  <p class="footer-links">
+    <a href="https://github.com/yousefshahen" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/youssef-shahen1" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="#top">Back to top ↑</a>
+  </p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
