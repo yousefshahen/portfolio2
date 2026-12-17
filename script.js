@@ -10,12 +10,17 @@
   function dismissIntro() {
     if (introDone || !intro) return;
     introDone = true;
-    intro.classList.add("done");
-    document.body.classList.add("focus-pull");
-    setTimeout(function () { document.body.classList.remove("focus-pull"); }, 1300);
-    document.body.style.overflow = "";
-    setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 800);
-    startHero();
+    /* sharp name first, then a light blur over the WHOLE screen for ~1s,
+       then transition into the hero (joo correction 2026-12-17) */
+    intro.classList.add("screen-blur");
+    setTimeout(function () {
+      intro.classList.add("done");
+      document.body.classList.add("focus-pull");
+      setTimeout(function () { document.body.classList.remove("focus-pull"); }, 1000);
+      document.body.style.overflow = "";
+      setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 800);
+      startHero();
+    }, 1000);
   }
   if (intro) {
     if (reduced) {
@@ -23,7 +28,7 @@
       introDone = true;
     } else {
       document.body.style.overflow = "hidden";
-      setTimeout(dismissIntro, 3800);
+      setTimeout(dismissIntro, 3200);
       var enterBtn = document.getElementById("introEnter");
       if (enterBtn) enterBtn.addEventListener("click", function (e) { e.stopPropagation(); dismissIntro(); });
       intro.addEventListener("click", dismissIntro);

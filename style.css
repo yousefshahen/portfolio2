@@ -225,7 +225,7 @@ h1{font-size:clamp(3.2rem,8.5vw,6.2rem);font-weight:700;margin-bottom:16px}
 }
 
 /* ---------- cinematic intro hook ---------- */
-#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(900px 560px at 50% 18%,rgba(124,58,237,.24),transparent 62%),radial-gradient(760px 500px at 82% 88%,rgba(37,99,235,.18),transparent 60%),#000;display:grid;place-items:center;text-align:center;padding:24px;animation:preHide .7s ease 4.6s forwards;perspective:900px}
+#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(900px 560px at 50% 18%,rgba(124,58,237,.24),transparent 62%),radial-gradient(760px 500px at 82% 88%,rgba(37,99,235,.18),transparent 60%),#000;display:grid;place-items:center;text-align:center;padding:24px;perspective:900px}
 #intro.done{opacity:0;visibility:hidden;transform:scale(1.06);transition:opacity .7s ease,visibility .7s,transform .7s ease;pointer-events:none}
 .intro-inner{transform-style:preserve-3d;animation:introZoom 3.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes introZoom{from{transform:translateZ(-260px) rotateX(9deg);opacity:0}55%{opacity:1}to{transform:translateZ(0) rotateX(0);opacity:1}}
@@ -518,30 +518,23 @@ html{background:transparent}
 }
 @media(max-width:760px){.nav .nav-ext{display:none}}
 
-/* v5.2: blur hook mix (focus-pull intro) */
-.intro-tag{font-family:var(--font-d);font-size:clamp(1rem,2.8vw,1.3rem);font-weight:600;color:#e9e4ff;margin-top:22px;opacity:0;filter:blur(10px);animation:tagFocus .9s ease 1.65s both}
-@keyframes tagFocus{to{opacity:1;filter:blur(0)}}
-.intro-name span{animation-name:introLetterBlur}
-@keyframes introLetterBlur{
-  0%{opacity:0;transform:translateY(46px) rotateX(-70deg) scale(1.12);filter:blur(18px)}
-  60%{opacity:1;filter:blur(3px)}
-  100%{opacity:1;transform:none;filter:blur(0)}
-}
-.intro-inner{animation:introZoom 3.4s cubic-bezier(.2,.7,.2,1) both, introRefocus 1.15s ease 2.55s both}
-@keyframes introRefocus{
-  0%{filter:blur(0)}
-  35%{filter:blur(5px)}
-  100%{filter:blur(0)}
-}
-#intro.done{filter:blur(16px);transform:scale(1.08)}
-body.focus-pull main,body.focus-pull .nav,body.focus-pull .route-rail{animation:focusPull 1.15s cubic-bezier(.2,.7,.2,1) both}
+/* v9: sharp name, then one light whole-screen blur into the hero.
+   No blur on YOUSSEF or SHAHEN themselves (joo correction 2026-12-17). */
+.intro-tag{font-family:var(--font-d);font-size:clamp(1rem,2.8vw,1.3rem);font-weight:600;color:#e9e4ff;margin-top:22px;opacity:0;animation:tagFocus .7s ease 1.65s both}
+@keyframes tagFocus{to{opacity:1}}
+.intro-name span{animation-name:introLetter;filter:none}
+.intro-inner{animation:introZoom 3.4s cubic-bezier(.2,.7,.2,1) both;filter:none}
+/* whole intro screen (background + all text together) blurs lightly for ~1s */
+#intro.screen-blur{filter:blur(7px);transform:scale(1.02);transition:filter 1s ease,transform 1s ease}
+#intro.done{filter:blur(7px);transform:scale(1.04)}
+body.focus-pull main,body.focus-pull .nav,body.focus-pull .route-rail{animation:focusPull .9s cubic-bezier(.2,.7,.2,1) both}
 @keyframes focusPull{
-  from{filter:blur(16px);transform:scale(1.035)}
-  55%{filter:blur(4px)}
+  from{filter:blur(7px);transform:scale(1.02)}
   to{filter:blur(0);transform:none}
 }
 @media(prefers-reduced-motion:reduce){
   .intro-tag{opacity:1;filter:none;animation:none}
+  #intro.screen-blur{filter:none;transform:none;transition:none}
   body.focus-pull main,body.focus-pull .nav,body.focus-pull .route-rail{animation:none}
 }
 
