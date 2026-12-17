@@ -603,3 +603,5 @@ body.focus-pull main,body.focus-pull .nav,body.focus-pull .route-rail{animation:
 /* Purr & Co GitHub button: distinctive glowing frame, asymmetric corners */
 .project-github-btn{margin-top:16px;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){.project-github-btn{animation:none}}
+
+.cert-img{width:100%;max-width:220px;border-radius:10px;display:block}
