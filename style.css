@@ -605,3 +605,68 @@ body.focus-pull main,body.focus-pull .nav,body.focus-pull .route-rail{animation:
 @media(prefers-reduced-motion:reduce){.project-github-btn{animation:none}}
 
 .cert-img{width:100%;max-width:220px;border-radius:10px;display:block}
+
+/* v11 (2026-12-23, joo approved): map route rail visible and tappable on
+   every width (was desktop-only), active stop label as a readable pill,
+   plus role/context/outcome strip on each project card. */
+.route-rail{display:flex;flex-direction:column;justify-content:space-between;position:fixed;left:6px;top:50%;transform:translateY(-50%);height:min(54vh,460px);z-index:105;padding:2px 0}
+.rail-line{position:absolute;left:20px;top:22px;bottom:22px;width:2px;border-radius:2px;background:rgba(150,140,235,.25);overflow:hidden}
+.rail-line i{display:block;width:100%;height:0;background:linear-gradient(180deg,#c084fc,#6366d8,#38bdf8);box-shadow:0 0 12px rgba(147,124,246,.85)}
+.route-rail a{position:relative;display:flex;align-items:center;width:44px;min-height:44px;padding-left:15px;-webkit-tap-highlight-color:transparent}
+.rail-dot{flex:none;width:12px;height:12px;border-radius:50%;background:#0a0818;border:2px solid rgba(167,139,250,.7);transition:.3s;position:relative;z-index:1}
+.rail-label{position:absolute;left:34px;writing-mode:vertical-rl;top:50%;transform:translate(-6px,-50%);font-family:var(--font-m);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#e9e4ff;white-space:nowrap;opacity:0;pointer-events:none;padding:10px 4px;border-radius:99px;border:1px solid rgba(167,139,250,.45);background:rgba(8,6,24,.92);box-shadow:0 6px 22px rgba(0,0,0,.55);transition:opacity .25s,transform .25s}
+.route-rail a.active .rail-label,.route-rail a:hover .rail-label,.route-rail a:focus-visible .rail-label{opacity:1;transform:translate(0,-50%)}
+.route-rail a.active .rail-dot{background:#c084fc;border-color:#e9d5ff;box-shadow:0 0 0 5px rgba(168,85,247,.22),0 0 18px rgba(168,85,247,.9);transform:scale(1.25)}
+.route-rail a:hover .rail-dot,.route-rail a:focus-visible .rail-dot{border-color:#fff;box-shadow:0 0 14px rgba(147,124,246,.85)}
+.route-rail a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:12px}
+/* keep content clear of the rail */
+main{padding-left:64px}
+.footer{padding-left:64px}
+@media(min-width:1180px){
+  .rail-label{writing-mode:horizontal-tb;left:38px;padding:5px 11px}
+  main{padding-left:152px}
+  .footer{padding-left:152px}
+}
+@media(max-width:760px){
+  .route-rail{left:2px;height:min(50vh,400px)}
+  main{padding-left:60px;padding-right:16px}
+  .footer{padding-left:60px}
+  .rail-label{font-size:.62rem;padding:9px 3px}
+}
+@media(prefers-reduced-motion:reduce){.rail-label,.rail-dot{transition:none}}
+
+/* project role / context / outcome strip */
+.project-meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:2px 0 8px;font-family:var(--font-m);font-size:.76rem;letter-spacing:.04em;color:#ddd6fe}
+.project-meta strong{color:var(--cyan);font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;margin-right:6px}
+.project-meta-ctx{color:var(--dim)}
+.project-body p.project-outcome{color:#cdbffa;font-size:.92rem;line-height:1.5;margin-bottom:16px;padding-left:12px;border-left:2px solid rgba(167,139,250,.55)}
+.project-outcome span{font-family:var(--font-m);font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:#93b4f5;margin-right:8px}
+/* v11 fixes after visual check: marquee full-bleed without overflow,
+   label clear of card edge, desktop inset balanced on wide screens */
+.marquee{width:100vw;position:relative;left:50%;transform:translateX(-50%);margin-left:0;margin-right:0}
+@media(max-width:760px){.rail-label{left:31px}main{padding-left:62px}.footer{padding-left:62px}}
+@media(min-width:1350px){main{padding-left:72px}.footer{padding-left:72px}}
+/* v11 marquee correction: account for asymmetric rail inset */
+:root{--inset-l:64px;--pad-r:clamp(16px,4vw,44px)}
+main{padding-left:var(--inset-l);padding-right:var(--pad-r)}
+.footer{padding-left:var(--inset-l)}
+.marquee{width:auto;left:auto;transform:none;margin-left:calc(50% - 50vw - (var(--inset-l) - var(--pad-r)) * .5);margin-right:calc(50% - 50vw + (var(--inset-l) - var(--pad-r)) * .5)}
+@media(max-width:760px){:root{--inset-l:62px;--pad-r:16px}}
+@media(min-width:1180px){:root{--inset-l:152px}}
+@media(min-width:1350px){:root{--inset-l:72px}}
+
+/* v11.1 rail clearance fix (2026-12-23): active dot glow + hover cursor
+   ring fully inside viewport, label clear of content, wider inset */
+.route-rail{left:10px}
+.cursor-ring.is-hover{width:48px;height:48px}
+.route-rail a.active .rail-dot{box-shadow:0 0 0 4px rgba(168,85,247,.22),0 0 12px rgba(168,85,247,.9)}
+.rail-label{left:30px}
+:root{--inset-l:68px}
+@media(min-width:1180px){.rail-label{left:38px}}
+@media(max-width:760px){
+  .route-rail{left:6px}
+  .rail-label{left:29px}
+  :root{--inset-l:68px}
+}
+@media(min-width:1180px){:root{--inset-l:152px}}
+@media(min-width:1350px){:root{--inset-l:72px}}

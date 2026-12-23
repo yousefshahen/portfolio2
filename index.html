@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261217b">
+<link rel="stylesheet" href="style.css?v=20261223b">
 </head>
 <body>
 
@@ -39,12 +39,12 @@
 
 <nav class="route-rail" aria-label="Journey map">
   <span class="rail-line" aria-hidden="true"><i id="railFill"></i></span>
-  <a href="#map" data-rail="map"><span class="rail-dot"></span><span class="rail-label">Map</span></a>
-  <a href="#about" data-rail="about"><span class="rail-dot"></span><span class="rail-label">About</span></a>
-  <a href="#skills" data-rail="skills"><span class="rail-dot"></span><span class="rail-label">Skills</span></a>
-  <a href="#projects" data-rail="projects"><span class="rail-dot"></span><span class="rail-label">Projects</span></a>
-  <a href="#certificates" data-rail="certificates"><span class="rail-dot"></span><span class="rail-label">Certificates</span></a>
-  <a href="#contact" data-rail="contact"><span class="rail-dot"></span><span class="rail-label">Contact</span></a>
+  <a href="#map" data-rail="map" aria-label="Go to Map section"><span class="rail-dot"></span><span class="rail-label">Map</span></a>
+  <a href="#about" data-rail="about" aria-label="Go to About section"><span class="rail-dot"></span><span class="rail-label">About</span></a>
+  <a href="#skills" data-rail="skills" aria-label="Go to Skills section"><span class="rail-dot"></span><span class="rail-label">Skills</span></a>
+  <a href="#projects" data-rail="projects" aria-label="Go to Projects section"><span class="rail-dot"></span><span class="rail-label">Projects</span></a>
+  <a href="#certificates" data-rail="certificates" aria-label="Go to Certificates section"><span class="rail-dot"></span><span class="rail-label">Certificates</span></a>
+  <a href="#contact" data-rail="contact" aria-label="Go to Contact section"><span class="rail-dot"></span><span class="rail-label">Contact</span></a>
 </nav>
 
 <header class="nav" id="top">
@@ -196,6 +196,8 @@
           <p class="project-cat">Software</p>
           <h3>Library Management System</h3>
           <p>A Java desktop application built in NetBeans. It manages book data and day-to-day library operations, with file persistence so records survive a restart.</p>
+          <div class="project-meta"><span><strong>Role</strong> Developer</span><span class="project-meta-ctx">University project</span></div>
+          <p class="project-outcome"><span>Outcome</span> Book records survive restarts through file persistence.</p>
           <ul class="tags"><li>Java</li><li>OOP</li><li>NetBeans</li></ul>
         </div>
       </article>
@@ -206,6 +208,8 @@
           <p class="project-cat">Software</p>
           <h3>Banking System</h3>
           <p>A C++ banking system from my early OOP work, modelling accounts and transactions with classes instead of loose variables.</p>
+          <div class="project-meta"><span><strong>Role</strong> Developer</span><span class="project-meta-ctx">University project</span></div>
+          <p class="project-outcome"><span>Outcome</span> Account creation, deposits, withdrawals and transfers modelled with classes and encapsulation.</p>
           <ul class="tags"><li>C++</li><li>OOP</li></ul>
         </div>
       </article>
@@ -219,6 +223,8 @@
           <p class="project-cat">Software</p>
           <h3>University Management Database System</h3>
           <p>A complete university database designed from scratch: ERD first, then a normalized relational schema, then a working SQL Server implementation. It models colleges, departments, instructors, students, courses, prerequisites, and enrollment with grades, and answers real questions with SQL joins and aggregation, from full student transcripts to average salary per department.</p>
+          <div class="project-meta"><span><strong>Role</strong> Database design &amp; SQL</span><span class="project-meta-ctx">First year</span></div>
+          <p class="project-outcome"><span>Outcome</span> 9 tables, with transcript and department reporting queries.</p>
           <ul class="tags"><li>SQL Server</li><li>SSMS</li><li>Database Design</li></ul>
           <a class="project-link" href="https://github.com/yousefshahen/Databais-project" target="_blank" rel="noopener">View repository →</a>
         </div>
@@ -235,6 +241,8 @@
           <p class="project-cat">Web &amp; Design</p>
           <h3>Purr &amp; Co</h3>
           <p>An interactive Figma prototype for matching people with cats. A three-question quiz leads to candidate cats, detail pages, an adoption form and a confirmation screen. Every button is wired and testable.</p>
+          <div class="project-meta"><span><strong>Role</strong> Design &amp; prototype</span><span class="project-meta-ctx">2026</span></div>
+          <p class="project-outcome"><span>Outcome</span> 19 screens, every button wired, full mark.</p>
           <ul class="tags"><li>Figma</li><li>UX/UI</li><li>Prototype</li></ul>
           <a class="project-link" href="https://www.figma.com/design/QscsMBljldv7DrIVTuqUoc" target="_blank" rel="noopener">Open the prototype →</a>
           <a class="btn btn-frame-ghost btn-sm project-github-btn" href="https://github.com/yousefshahen/purr-and-co-interaction-project" target="_blank" rel="noopener">View on GitHub →</a>
@@ -247,6 +255,8 @@
           <p class="project-cat">Web &amp; Design</p>
           <h3>Live Portfolio Website</h3>
           <p>This site. A front-end project in its own right, built with HTML, CSS and JavaScript, with animation, a custom cursor and a working project filter.</p>
+          <div class="project-meta"><span><strong>Role</strong> Design &amp; front-end development</span><span class="project-meta-ctx">2026</span></div>
+          <p class="project-outcome"><span>Outcome</span> Live on GitHub Pages, with a working project filter.</p>
           <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
           <a class="project-link" href="https://yousefshahen.github.io/portfolio2/" target="_blank" rel="noopener">Visit the live site →</a>
         </div>
@@ -261,6 +271,8 @@
           <p class="project-cat">Hardware</p>
           <h3>Robot Car with Gripper Arm</h3>
           <p>A robot car with a servo arm at the front that picks up an object, carries it, and puts it down. The code was written on a laptop and uploaded to the Arduino board.</p>
+          <div class="project-meta"><span><strong>Role</strong> Team build · Arduino programming</span><span class="project-meta-ctx">First year</span></div>
+          <p class="project-outcome"><span>Outcome</span> Second place in competition. Picks up, carries and places objects.</p>
           <ul class="tags"><li>Arduino</li><li>Servos</li><li>Motor Driver</li></ul>
         </div>
       </article>
@@ -274,6 +286,8 @@
           <p class="project-cat">Hardware</p>
           <h3>Ultrasonic Maze Robot Car</h3>
           <p>A robot car that reads the walls around it with ultrasonic sensors and drives itself out of a maze. Also Arduino-based, programmed and uploaded from a laptop.</p>
+          <div class="project-meta"><span><strong>Role</strong> Team build · Arduino programming</span><span class="project-meta-ctx">First year</span></div>
+          <p class="project-outcome"><span>Outcome</span> Second place in competition. Finds its way out of a maze with ultrasonic sensing.</p>
           <ul class="tags"><li>Arduino</li><li>Ultrasonic Sensors</li></ul>
         </div>
       </article>
@@ -287,6 +301,8 @@
           <p class="project-cat">Hardware</p>
           <h3>4-Bit Binary Password Checker</h3>
           <p>A logic design circuit. Switches set a 4-bit password, NOT gates handle the 0 bits, and an AND gate decides: green LED for the correct password, red for a wrong one. Resistors protect the LEDs and the IC.</p>
+          <div class="project-meta"><span><strong>Role</strong> Logic design &amp; circuit build</span><span class="project-meta-ctx">2026</span></div>
+          <p class="project-outcome"><span>Outcome</span> Green LED for the correct 4-bit password, red for a wrong one.</p>
           <ul class="tags"><li>Logic Design</li><li>NOT / AND Gates</li><li>LEDs</li></ul>
         </div>
       </article>
@@ -349,6 +365,6 @@
   </p>
 </footer>
 
-<script src="script.js?v=20261217b"></script>
+<script src="script.js?v=20261223a"></script>
 </body>
 </html>
