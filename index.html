@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261223b">
+<link rel="stylesheet" href="style.css?v=20261223c">
 </head>
 <body>
 
@@ -112,7 +112,7 @@
       <a class="path-card pc-1" href="#about"><span class="path-num">01</span><strong>About</strong><small>Who I am and where I study</small><span class="path-go">Walk this road →</span></a>
       <a class="path-card pc-2" href="#skills"><span class="path-num">02</span><strong>Skills</strong><small>Front-end, Java, C++, Arduino, design</small><span class="path-go">Walk this road →</span></a>
       <a class="path-card pc-3" href="#projects"><span class="path-num">03</span><strong>Projects</strong><small>Eight builds, software to robots</small><span class="path-go">Walk this road →</span></a>
-      <a class="path-card pc-4" href="#certificates"><span class="path-num">04</span><strong>Certificates</strong><small>Mahara-Tech, Innovation Camp and Build with AI</small><span class="path-go">Walk this road →</span></a>
+      <a class="path-card pc-4" href="#certificates"><span class="path-num">04</span><strong>Certificates</strong><small>Ranked 5th, DevFest, Mahara-Tech and more</small><span class="path-go">Walk this road →</span></a>
       <a class="path-card pc-5" href="#contact"><span class="path-num">05</span><strong>Contact</strong><small>Internships and real projects</small><span class="path-go">Walk this road →</span></a>
     </div>
   </section>
@@ -293,17 +293,17 @@
       </article>
 
       <article class="project reveal" data-cat="hardware">
-        <div class="project-media media-logic" aria-hidden="true">
-          <span class="media-glyph">Logic</span>
-          <div class="logic-row"><span class="bit">1</span><span class="bit">0</span><span class="bit">1</span><span class="bit">1</span><i>→ AND →</i><span class="led led-green"></span><span class="led led-red"></span></div>
+        <div class="project-media">
+          <video src="videos/password-lock-demo.mp4" poster="images/password-lock-poster.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="Digital password lock on a breadboard lighting the green LED for the correct code and the red LED for a wrong code"></video>
+          <span class="media-badge">Logic Design</span>
         </div>
         <div class="project-body">
-          <p class="project-cat">Hardware</p>
-          <h3>4-Bit Binary Password Checker</h3>
-          <p>A logic design circuit. Switches set a 4-bit password, NOT gates handle the 0 bits, and an AND gate decides: green LED for the correct password, red for a wrong one. Resistors protect the LEDs and the IC.</p>
-          <div class="project-meta"><span><strong>Role</strong> Logic design &amp; circuit build</span><span class="project-meta-ctx">2026</span></div>
-          <p class="project-outcome"><span>Outcome</span> Green LED for the correct 4-bit password, red for a wrong one.</p>
-          <ul class="tags"><li>Logic Design</li><li>NOT / AND Gates</li><li>LEDs</li></ul>
+          <p class="project-cat">Digital Logic / Hardware</p>
+          <h3>Digital Password Lock System</h3>
+          <p>A fixed 4-bit combination lock using switches and logic gates only. The circuit compares the entered code with 1011: the correct code lights the green UNLOCK LED, while every other combination lights the red WRONG LED.</p>
+          <div class="project-meta"><span><strong>Role</strong> Circuit design, Proteus simulation, breadboard implementation</span><span class="project-meta-ctx">2026</span></div>
+          <p class="project-outcome"><span>Outcome</span> Full mark in Logic Design (CSE122).</p>
+          <ul class="tags"><li>Logic Gates</li><li>Proteus</li><li>Breadboard</li><li>Digital Circuits</li></ul>
         </div>
       </article>
     </div>
@@ -315,7 +315,24 @@
     <h2 class="reveal">Proof of <span class="grad">work</span></h2>
     <div class="cert-grid">
       <article class="cert reveal">
-        <div class="cert-seal" aria-hidden="true">✓</div>
+        <img class="cert-img" src="images/ranked-5th-certificate.webp" alt="May University in Cairo Faculty of Engineering ranked 5th proof, CGPA 3.83" loading="lazy">
+        <div>
+          <h3>Ranked 5th in Computer Engineering, Level 1</h3>
+          <p class="cert-org">May University in Cairo, Faculty of Engineering</p>
+          <p>Finished my first year with an Excellent grade, a GPA of 3.83/4.00, ranked 5th in my cohort.</p>
+        </div>
+      </article>
+      <article class="cert reveal">
+        <img class="cert-img" src="images/devfest-cairo-2026-certificate.webp" alt="DevFest Cairo 2026 Official Attendance Credential from GDG Cairo" loading="lazy">
+        <div>
+          <h3>DevFest Cairo 2026</h3>
+          <p class="cert-org">Google Developer Groups (GDG) Cairo · Official Attendance Credential · December 2026</p>
+          <p>Attended DevFest Cairo 2026 at The GrEEK Campus and received the official verified attendance credential.</p>
+          <a class="project-link" href="https://gdgcairo.org/certificate/DF26-ATT-6B68221E50" target="_blank" rel="noopener">Verify credential →</a>
+        </div>
+      </article>
+      <article class="cert reveal">
+        <img class="cert-img" src="images/mahara-tech-html-css-certificate.webp" alt="Mahara-Tech Learn HTML and CSS certificate of completion" loading="lazy">
         <div>
           <h3>Learn HTML &amp; CSS</h3>
           <p class="cert-org">Mahara-Tech · December 2026</p>
@@ -323,15 +340,18 @@
         </div>
       </article>
       <article class="cert reveal">
-        <img class="cert-img" src="images/innovation-camp-certificate.webp" alt="Innovation Camp Certificate of Appreciation from INJAZ Egypt" loading="lazy">
+        <div class="cert-imgs">
+          <img class="cert-img" src="images/innovation-camp-certificate.webp" alt="Innovation Camp Certificate of Appreciation from INJAZ Egypt" loading="lazy">
+          <img class="cert-img" src="images/innovation-camp-achievement-certificate.webp" alt="Innovation Camp Certificate of Achievement from INJAZ Egypt" loading="lazy">
+        </div>
         <div>
           <h3>Innovation Camp</h3>
           <p class="cert-org">INJAZ Egypt and Ministry of Youth and Sports · February 2026</p>
-          <p>Completed the Innovation Camp program and received a Certificate of Appreciation.</p>
+          <p>Completed the Innovation Camp program and received two certificates: a Certificate of Appreciation and a Certificate of Achievement.</p>
         </div>
       </article>
       <article class="cert reveal">
-        <div class="cert-seal" aria-hidden="true">✓</div>
+        <img class="cert-img" src="images/build-with-ai-certificate.webp" alt="Build with AI Masr Edition certificate of attendance" loading="lazy">
         <div>
           <h3>Build with AI: Masr Edition</h3>
           <p class="cert-org">Google for Developers and ITI · Certificate of Attendance</p>
@@ -365,6 +385,6 @@
   </p>
 </footer>
 
-<script src="script.js?v=20261223a"></script>
+<script src="script.js?v=20261223c"></script>
 </body>
 </html>

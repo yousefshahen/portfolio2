@@ -670,3 +670,15 @@ main{padding-left:var(--inset-l);padding-right:var(--pad-r)}
 }
 @media(min-width:1180px){:root{--inset-l:152px}}
 @media(min-width:1350px){:root{--inset-l:72px}}
+
+/* v12 (2026-12-23, joo approved): certificate sync with LinkedIn — image on
+   every certificate card, Innovation Camp carries both its certificates. */
+.cert-img{flex:none;width:220px;max-width:100%}
+.cert-imgs{flex:none;display:flex;flex-direction:column;gap:10px}
+.cert-imgs .cert-img{width:200px}
+@media(max-width:640px){
+  .cert{flex-direction:column}
+  .cert-img{width:100%;max-width:280px}
+  .cert-imgs{flex-direction:row;flex-wrap:wrap}
+  .cert-imgs .cert-img{width:calc(50% - 5px);max-width:200px}
+}
