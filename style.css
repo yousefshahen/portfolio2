@@ -682,3 +682,7 @@ main{padding-left:var(--inset-l);padding-right:var(--pad-r)}
   .cert-imgs{flex-direction:row;flex-wrap:wrap}
   .cert-imgs .cert-img{width:calc(50% - 5px);max-width:200px}
 }
+
+/* v9: new 3/4 cutout photo (2026-12-30) */
+.hero-photo{width:min(340px,88vw)}
+@media(max-width:980px){.hero-photo{width:min(300px,84vw)}}
